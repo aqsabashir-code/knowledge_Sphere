@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask & Answer | Knowledge Sphere</title>
+  <link rel="stylesheet" href="ask-answer.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="overlay"></div>
+
+  <!-- Back Arrow -->
+  <a href="home.html" class="back-arrow" title="Go Back">
+    <i class="fa-solid fa-arrow-left"></i>
+  </a>
+
+  <div class="ask-wrapper">
+    <h1 class="title"><i class="fa-solid fa-comments"></i> Ask & Answer Forum</h1>
+
+    <!-- Ask Question Form -->
+    <div class="card ask-box">
+      <h3>Ask a Question</h3>
+      <textarea placeholder="Type your question here..." id="questionInput"></textarea>
+      <button id="postBtn"><i class="fa-solid fa-paper-plane"></i> Post</button>
+    </div>
+
+    <!-- Questions List -->
+    <div class="questions-container" id="questionsContainer">
+      <!-- Example Question -->
+      <div class="card question">
+        <h4><i class="fa-solid fa-user-graduate"></i> How can I improve my C++ programming skills?</h4>
+        <div class="answers">
+          <p><i class="fa-solid fa-reply"></i> Practice daily on small projects and study open-source code!</p>
+        </div>
+        <button class="replyBtn"><i class="fa-solid fa-pen-to-square"></i> Reply</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Post new question
+    const postBtn = document.getElementById('postBtn');
+    const questionInput = document.getElementById('questionInput');
+    const questionsContainer = document.getElementById('questionsContainer');
+
+    postBtn.addEventListener('click', () => {
+      const text = questionInput.value.trim();
+      if (!text) return alert('Please enter a question!');
+      
+      const div = document.createElement('div');
+      div.className = 'card question';
+      div.innerHTML = `
+        <h4><i class="fa-solid fa-user-graduate"></i> ${text}</h4>
+        <div class="answers"></div>
+        <button class="replyBtn"><i class="fa-solid fa-pen-to-square"></i> Reply</button>
+      `;
+      questionsContainer.prepend(div);
+      questionInput.value = '';
+    });
+
+    // Reply to a question
+    document.addEventListener('click', e => {
+      if (e.target.closest('.replyBtn')) {
+        const answer = prompt('Write your answer:');
+        if (answer) {
+          const answersDiv = e.target.closest('.question').querySelector('.answers');
+          const p = document.createElement('p');
+          p.innerHTML = `<i class="fa-solid fa-reply"></i> ${answer}`;
+          answersDiv.appendChild(p);
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Background */
+body {
+  background: url('choices.jpeg') no-repeat center center/cover;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 0;
+  position: relative;
+  color: #fff;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 0;
+}
+
+/* Wrapper */
+.dashboard-wrapper {
+  width: 90%;
+  max-width: 1100px;
+  z-index: 2;
+}
+
+/* Heading */
+.title {
+  text-align: center;
+  font-size: 2.2em;
+  margin-bottom: 30px;
+  color: #d7d9db;
+  text-shadow: 0 0 10px rgba(35, 36, 39, 0.8);
+}
+
+/* Dashboard container */
+.dashboard-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+/* Card style */
+.card {
+  background: rgba(183, 191, 209, 0.25);
+  border-radius: 20px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  background: rgba(80, 150, 240, 0.3);
+}
+
+/* Student Info */
+.student-info {
+  text-align: center;
+}
+
+.profile-pic {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #36d1dc;
+  margin-bottom: 10px;
+}
+
+.student-info h2 {
+  font-size: 1.3em;
+}
+
+.student-info h2 span {
+  font-size: 0.75em;
+  display: block;
+  opacity: 0.8;
+  margin-top: 3px;
+}
+
+/* Rating */
+.rating {
+  text-align: center;
+}
+
+.rating h3 {
+  margin-bottom: 15px;
+}
+
+.stars {
+  font-size: 1.5em;
+  color: gold;
+  margin-bottom: 10px;
+}
+
+.percent {
+  font-size: 1.2em;
+  font-weight: 600;
+  color: #b0e0ff;
+  text-shadow: 0 0 10px #36d1dc;
+}
+
+/* Shared Notes */
+.shared-notes ul {
+  list-style: none;
+  margin-top: 10px;
+}
+
+.shared-notes li {
+  background: rgba(255,255,255,0.1);
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.3s;
+}
+
+.shared-notes li:hover {
+  background: rgba(54, 209, 220, 0.3);
+}
+
+/* Upload */
+.upload form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.upload input[type="file"] {
+  padding: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  border: none;
+  color: #fff;
+}
+
+.upload button {
+  background: linear-gradient(135deg, #36d1dc, #5b86e5);
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #000;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.upload button:hover {
+  background: linear-gradient(135deg, #5b86e5, #36d1dc);
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .dashboard-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* Back Arrow Button */
+.back-arrow {
+  position: absolute;       /* keeps it fixed at top-left */
+  top: 25px;
+  left: 25px;
+  font-size: 1.8rem;        /* arrow size */
+  color: #ffffff;           /* white color */
+  background: rgba(0, 0, 0, 0.4);  /* semi-transparent black circle */
+  padding: 10px 15px;       /* space around arrow */
+  border-radius: 50%;       /* makes it round */
+  text-decoration: none;    /* remove underline */
+  transition: 0.3s ease;    /* smooth hover effect */
+  z-index: 100;             /* ensures it stays above other elements */
+}
+
+/* Hover effect */
+.back-arrow:hover {
+  background: #36d1dc;      /* blue shade when hovered */
+  color: #000;              /* black arrow on hover */
+  transform: scale(1.1);    /* slight zoom on hover */
+}

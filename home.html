@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Knowledge Sphere — Home</title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+  <div class="overlay"></div>
+
+  <div class="menu-container">
+    <div class="center-circle">
+      <h2>Knowledge<br><span>Sphere</span></h2>
+    </div>
+
+    <!-- Orbit wrapper -->
+    <div class="orbit" id="orbit">
+      <!-- Each .item-wrap is placed by rotate(angle) translate(radius) -->
+      <!-- data-angle holds the static angle (in degrees) used in JS to compute counter-rotation -->
+      <div class="item-wrap" data-angle="-90" style="transform: rotate(-90deg) translate(170px);">
+        <div class="menu-item">
+          <div class="item-content">
+            <i class="fa-solid fa-house"></i>
+            <p>Dashboard</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-wrap" data-angle="-18" style="transform: rotate(-18deg) translate(170px);">
+        <div class="menu-item">
+          <div class="item-content">
+            <i class="fa-solid fa-book"></i>
+            <p>Notes Library</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-wrap" data-angle="54" style="transform: rotate(54deg) translate(170px);">
+        <div class="menu-item">
+          <div class="item-content">
+            <i class="fa-solid fa-comments"></i>
+            <p>Ask & Answer</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-wrap" data-angle="126" style="transform: rotate(126deg) translate(170px);">
+        <div class="menu-item">
+          <div class="item-content">
+            <i class="fa-solid fa-user"></i>
+            <p>Profile</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-wrap" data-angle="198" style="transform: rotate(198deg) translate(170px);">
+        <div class="menu-item">
+          <div class="item-content">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <p>Logout</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.orbit -->
+  </div><!-- /.menu-container -->
+
+<script>
+const orbit = document.getElementById('orbit');
+const wraps = Array.from(document.querySelectorAll('.item-wrap'));
+
+let R = 0;
+let lastTimestamp = 0;
+const speedDegPerMs = 0.02;
+
+function animate(ts) {
+  if (!lastTimestamp) lastTimestamp = ts;
+  const dt = ts - lastTimestamp;
+  lastTimestamp = ts;
+
+  R = (R + dt * speedDegPerMs) % 360;
+  orbit.style.transform = `translate(-50%,-50%) rotate(${R}deg)`;
+
+  wraps.forEach(w => {
+    const A = parseFloat(w.dataset.angle) || 0;
+    const content = w.querySelector('.item-content');
+    const cancel = -(R + A);
+    content.style.transform = `translate(-50%,-50%) rotate(${cancel}deg)`;
+  });
+
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+
+// Navigation for each menu item
+const menuItems = document.querySelectorAll('.menu-item');
+
+menuItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const label = item.querySelector('p').textContent.trim();
+
+    if (label === 'Dashboard') {
+      window.location.href = 'dashboard.html';
+    } else if (label === 'Notes Library') {
+      window.location.href = 'notes-library.html';  // ✅ Go to Notes Library
+    } else if (label === 'Ask & Answer') {
+      window.location.href = 'ask-answer.html';
+    } else if (label === 'Profile') {
+      window.location.href = 'profile.html';
+    } else if (label === 'Logout') {
+      alert('Logging out...');
+    }
+  });
+});
+</script>
+
+
+</body>
+</html>

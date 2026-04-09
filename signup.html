@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up | Knowledge Sphere</title>
+  <link rel="stylesheet" href="signup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- LEFT SIDE: Sign-Up Form -->
+    <div class="signup-box">
+      <div class="logo">
+        <img src="logo.png" alt="Knowledge Sphere Logo">
+        <h2>Knowledge Sphere</h2>
+      </div>
+
+      <form id="signupForm" onsubmit="return false;">
+        <h3>Create your account</h3>
+
+        <div class="input-box">
+          <label>Full Name</label>
+          <input type="text" id="signupName" placeholder="Enter your name" required>
+        </div>
+
+        <div class="input-box">
+          <label>Email (University only)</label>
+          <input type="email" id="signupEmail" placeholder="example@cs.fjwu.edu.pk" required>
+        </div>
+
+        <div class="input-box">
+          <label>Password</label>
+          <div class="password-field">
+            <input type="password" id="signupPassword" placeholder="Create password" required>
+            <i class="fa-solid fa-eye" id="toggleSignupPassword"></i>
+          </div>
+        </div>
+
+        <div class="input-box">
+          <label>Confirm Password</label>
+          <div class="password-field">
+            <input type="password" id="signupConfirmPassword" placeholder="Re-enter password" required>
+            <i class="fa-solid fa-eye" id="toggleSignupConfirmPassword"></i>
+          </div>
+        </div>
+
+        <button type="button" class="btn" id="signupBtn">Sign Up</button>
+
+        <p class="login-link">Already have an account? 
+          <a href="#" onclick="goToLogin()">Log in</a>
+        </p>
+      </form>
+    </div>
+
+    <!-- RIGHT SIDE: Image -->
+    <div class="welcome-box">
+      <div class="overlay">
+        <h1>Join<br><span>Knowledge Sphere</span></h1>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+document.addEventListener('DOMContentLoaded', function () {
+  const password = document.getElementById('signupPassword');
+  const confirmPassword = document.getElementById('signupConfirmPassword');
+  const togglePassword = document.getElementById('toggleSignupPassword');
+  const toggleConfirmPassword = document.getElementById('toggleSignupConfirmPassword');
+  const signupBtn = document.getElementById('signupBtn');
+  const form = document.getElementById('signupForm');
+
+  // 🔹 Create a div for error messages
+  const errorBox = document.createElement('div');
+  errorBox.style.color = 'red';
+  errorBox.style.marginTop = '10px';
+  form.appendChild(errorBox);
+
+  // 👁️ Password visibility toggle
+  togglePassword.addEventListener('click', () => {
+    const isPassword = password.type === 'password';
+    password.type = isPassword ? 'text' : 'password';
+    togglePassword.classList.toggle('fa-eye-slash');
+  });
+
+  toggleConfirmPassword.addEventListener('click', () => {
+    const isPassword = confirmPassword.type === 'password';
+    confirmPassword.type = isPassword ? 'text' : 'password';
+    toggleConfirmPassword.classList.toggle('fa-eye-slash');
+  });
+
+  // 📝 Signup validation
+  signupBtn.addEventListener('click', function () {
+    errorBox.textContent = ''; // clear previous errors
+
+    const name = document.getElementById('signupName').value.trim();
+    const email = document.getElementById('signupEmail').value.trim();
+    const pass = password.value.trim();
+    const confirmPass = confirmPassword.value.trim();
+
+    if (!name || !email || !pass || !confirmPass) {
+      errorBox.textContent = 'Please fill all fields!';
+      return;
+    }
+
+    if (!email.endsWith('@cs.fjwu.edu.pk')) {
+      errorBox.textContent = 'Email must end with @cs.fjwu.edu.pk';
+      return;
+    }
+
+    if (pass.length < 6) {
+      errorBox.textContent = 'Password must be at least 6 characters long';
+      return;
+    }
+
+    if (pass !== confirmPass) {
+      errorBox.textContent = 'Passwords do not match!';
+      return;
+    }
+
+    // ✅ Success message (green)
+    errorBox.style.color = 'green';
+    errorBox.textContent = 'Signup successful! Redirecting...';
+
+    setTimeout(() => {
+      window.location.href = 'home.html';
+    }, 1000);
+  });
+});
+
+function goToLogin() {
+  window.location.href = "index.html";
+}
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Knowledge Sphere</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="overlay"></div>
+<!-- Back Arrow -->
+<a href="home.html" class="back-arrow">
+  <i class="fa-solid fa-arrow-left"></i>
+</a>
+
+  <div class="dashboard-wrapper">
+    <h1 class="title">📘 Dashboard</h1>
+
+    <div class="dashboard-container">
+      <!-- Student Info -->
+      <div class="card student-info">
+        <img src="student.jpg" alt="Student Photo" class="profile-pic">
+        <h2>Marie <span>CS-001</span></h2>
+        <p><i class="fa-solid fa-envelope"></i> marie@cs.fjwu.edu.pk</p>
+        <p><i class="fa-solid fa-building-columns"></i> BS Computer Science</p>
+      </div>
+
+      <!-- Rating -->
+      <div class="card rating">
+        <h3>Performance Rating</h3>
+        <div class="stars">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+        </div>
+        <div class="percent">87%</div>
+      </div>
+
+      <!-- Shared Notes -->
+      <div class="card shared-notes">
+        <h3>Shared Notes</h3>
+        <ul>
+          <li><i class="fa-solid fa-file-pdf"></i> Database_Notes.pdf</li>
+          <li><i class="fa-solid fa-file-word"></i> Assembly_Report.docx</li>
+          <li><i class="fa-solid fa-video"></i> OOP_Lecture.mp4</li>
+        </ul>
+      </div>
+
+      <!-- Upload Section -->
+      <div class="card upload">
+        <h3>Upload New File</h3>
+        <form>
+          <input type="file" id="fileUpload" accept=".pdf,.doc,.docx,.mp4">
+          <button type="submit"><i class="fa-solid fa-upload"></i> Upload</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

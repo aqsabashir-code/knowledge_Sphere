@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes Library | Knowledge Sphere</title>
+  <link rel="stylesheet" href="notes-library.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Background overlay -->
+  <div class="overlay"></div>
+
+  <!-- Back arrow -->
+  <a href="home.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+
+  <div class="library-container">
+    <h1 class="title">📚 Notes Library</h1>
+
+    <!-- Search bar -->
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search by subject or title...">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+
+    <!-- Notes list -->
+    <ul class="notes-list" id="notesList">
+      <li class="note-item">
+        <i class="fa-solid fa-file-pdf file-icon"></i>
+        <div class="note-details">
+          <h3>Database Systems Notes</h3>
+          <p>Uploaded by <strong>Ali Khan</strong></p>
+        </div>
+        <div class="rating">
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+        </div>
+      </li>
+
+      <li class="note-item">
+        <i class="fa-solid fa-file-word file-icon"></i>
+        <div class="note-details">
+          <h3>OOP Assignment Report</h3>
+          <p>Uploaded by <strong>Fatima Noor</strong></p>
+        </div>
+        <div class="rating">
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+        </div>
+      </li>
+
+      <li class="note-item">
+        <i class="fa-solid fa-video file-icon"></i>
+        <div class="note-details">
+          <h3>Operating Systems Lecture</h3>
+          <p>Uploaded by <strong>Usman Raza</strong></p>
+        </div>
+        <div class="rating">
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    // ⭐ Star rating interaction
+    document.querySelectorAll('.rating').forEach(rating => {
+      const stars = rating.querySelectorAll('i');
+      stars.forEach((star, index) => {
+        star.addEventListener('click', () => {
+          stars.forEach((s, i) => {
+            s.classList.toggle('fa-solid', i <= index);
+            s.classList.toggle('fa-regular', i > index);
+          });
+        });
+      });
+    });
+
+    // 🔍 Search filter
+    const searchInput = document.getElementById('searchInput');
+    const notesList = document.getElementById('notesList');
+
+    searchInput.addEventListener('keyup', () => {
+      const term = searchInput.value.toLowerCase();
+      const notes = notesList.querySelectorAll('.note-item');
+      notes.forEach(note => {
+        const title = note.querySelector('h3').innerText.toLowerCase();
+        note.style.display = title.includes(term) ? '' : 'none';
+      });
+    });
+  </script>
+
+</body>
+</html>
